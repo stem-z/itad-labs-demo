@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: staging
+    description: Поездки, которые прошли критические правила ЛР № 3.
+    columns:
+      - name: lpep_pickup_datetime
+        data_tests: [not_null]
+      - name: lpep_dropoff_datetime
+        data_tests: [not_null]
+  - name: quarantine
+    description: Одна строка на исключённую запись с указанием всех её причин.
+  - name: taxi_zones
+    description: Зона и её район по коду LocationID.
+    columns:
+      - name: LocationID
+        data_tests: [not_null, unique]
+  - name: trips
+    description: Одна строка подготовленного слоя с атрибутами зон посадки и высадки.
+  - name: overall_metrics
+    description: Итоги по всем январским записям.
+  - name: hourly_metrics
+    description: Метрики и доля записей по часу посадки.
+  - name: segment_metrics
+    description: Метрики по району и часу посадки.
+  - name: distribution_values
+    description: Отдельные длительности поездок для гистограммы ЛР № 7.

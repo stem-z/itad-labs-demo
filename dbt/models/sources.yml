@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Неизменяемые снимки поездок и справочника зон для одной даты загрузки.
+    tables:
+      - name: green_tripdata
+        identifier: green_tripdata
+        tags: [raw]
+        description: Записи о поездках Green Taxi за январь 2025 года.
+        config:
+          meta:
+            external_location: read_parquet('s3://raw/green_tripdata/ingested_on={{ var("source_ingested_on") }}/*.parquet', hive_partitioning = true)
+      - name: taxi_zone_lookup
+        identifier: taxi_zone_lookup
+        tags: [raw]
+        description: Справочник зон.
+        config:
+          meta:
+            external_location: read_csv_auto('s3://raw/taxi_zone_lookup/ingested_on={{ var("source_ingested_on") }}/*.csv', header = true, hive_partitioning = false)

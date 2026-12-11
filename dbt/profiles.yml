@@ -3,8 +3,8 @@ itad_labs:
   outputs:
     dev:
       type: duckdb
-      # DuckDB - только вычислительный движок текущего запуска.
-      # Staging и mart материализуются как Parquet в SeaweedFS.
+      # DuckDB - вычислительный движок для запуска.
+      # staging и mart материализуются как Parquet в S3.
       path: ":memory:"
       extensions:
         - httpfs
